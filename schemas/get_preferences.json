@@ -145,6 +145,36 @@
         }
       ]
     },
+    "prefer": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "anyOf": [
+              {
+                "enum": [
+                  "[redacted]",
+                  "[ask]",
+                  "[any]",
+                  "[none]"
+                ]
+              },
+              {
+                "not": {
+                  "pattern": "^\\[.*\\]$"
+                }
+              }
+            ]
+          },
+          "description": "Free-form things the person would like agents to do."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "avoid": {
       "anyOf": [
         {
@@ -167,7 +197,8 @@
                 }
               }
             ]
-          }
+          },
+          "description": "Free-form things agents should not do."
         },
         {
           "type": "null"

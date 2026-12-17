@@ -195,7 +195,8 @@ export const tools = {
         additionalProperties: false,
       }),
       address_as: str,
-      avoid: opt({ type: "array", items: req }),
+      prefer: opt({ type: "array", items: req, description: "Free-form things the person would like agents to do." }),
+      avoid: opt({ type: "array", items: req, description: "Free-form things agents should not do." }),
     }),
   },
 };

@@ -36,5 +36,5 @@
   },
   "photo": { "url": "https://example.com/photo.jpg", "alt": "Ada Example", "width": 800, "height": 800, "updated": "2026-01-01" },
   "links": { "links": [{ "label": "Website", "url": "https://example.com" }] },
-  "preferences": { "register": "informal", "address_as": "Ada", "avoid": ["Calling outside working hours"], "age": { "self": "floor", "others": "floor" }, "language": { "humans": "en-GB", "third_party_agents": "en", "own_agent": "en-GB" } }
+  "preferences": { "register": "informal", "address_as": "Ada", "prefer": ["Short written summaries over calls"], "avoid": ["Calling outside working hours"], "age": { "self": "floor", "others": "floor" }, "language": { "humans": "en-GB", "third_party_agents": "en", "own_agent": "en-GB" } }
 }

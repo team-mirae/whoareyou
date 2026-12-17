@@ -69,5 +69,7 @@ the minor version instead.
   Optional `language` in `get_preferences`: preferred language for human
   senders (`humans`), non-human third parties (`third_party_agents`) and the
   person's own agent (`own_agent`). Language tags must be well-formed BCP 47.
+  Optional `prefer` in `get_preferences`: free-form things the person would
+  like agents to do, the counterpart of `avoid`.
 - 0.2.0: `third_person_pronoun` split into `third_person_pronoun_nominative`
   (he) and `third_person_pronoun_objective` (him).
