@@ -10,7 +10,8 @@
   },
   "identity": {
     "second_person_pronoun": "you",
-    "third_person_pronoun": "she",
+    "third_person_pronoun_nominative": "she",
+    "third_person_pronoun_objective": "her",
     "birth_year": 1990,
     "birth_month": 12,
     "gender": "female",

@@ -1,7 +1,7 @@
 // Source of truth for the whoareyou output schemas.
 // `npm run schemas` writes these to schemas/*.json.
 
-export const SPEC_VERSION = "0.1.0";
+export const SPEC_VERSION = "0.2.0";
 
 const $schema = "https://json-schema.org/draft/2020-12/schema";
 const BASE = "https://github.com/team-mirae/whoareyou/blob/main/schemas/";
@@ -54,7 +54,8 @@ export const tools = {
     schema: obj(
       {
         second_person_pronoun: req,
-        third_person_pronoun: req,
+        third_person_pronoun_nominative: { ...req, description: "Subject form, e.g. he, she, they" },
+        third_person_pronoun_objective: { ...req, description: "Object form, e.g. him, her, them" },
         birth_year: opt({ type: "integer" }),
         birth_month: opt({ type: "integer", minimum: 1, maximum: 12 }),
         gender: str,
@@ -62,7 +63,7 @@ export const tools = {
         countries_of_residence: opt({ type: "array", items: country }),
         countries_of_citizenship: opt({ type: "array", items: country }),
       },
-      ["second_person_pronoun", "third_person_pronoun"],
+      ["second_person_pronoun", "third_person_pronoun_nominative", "third_person_pronoun_objective"],
     ),
   },
   get_occupation: {

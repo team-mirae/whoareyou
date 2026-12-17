@@ -1,4 +1,4 @@
-# whoareyou — spec 0.1.0
+# whoareyou — spec 0.2.0
 
 A whoareyou server answers "who are you?" about one person, for AI agents.
 
@@ -18,7 +18,7 @@ JSON as text in `content`. The schema is also the tool's `outputSchema`.
 | Tool | Required fields |
 |---|---|
 | `get_name` | `pen_name`, `full_name` |
-| `get_identity` | `second_person_pronoun`, `third_person_pronoun` |
+| `get_identity` | `second_person_pronoun`, `third_person_pronoun_nominative`, `third_person_pronoun_objective` |
 | `get_occupation` | `title`, `organization` |
 | `get_contact` | `preferred_channel` |
 | `get_languages` | `languages` |
@@ -42,4 +42,10 @@ Servers may also expose the `get_all` output as the resource `whoareyou://profil
 ## Versioning
 
 Every response carries `spec_version`. Adding an optional field is a minor
-bump; anything else is a major bump.
+bump; anything else is a major bump. Before 1.0.0, breaking changes bump
+the minor version instead.
+
+## Changes
+
+- 0.2.0: `third_person_pronoun` split into `third_person_pronoun_nominative`
+  (he) and `third_person_pronoun_objective` (him).

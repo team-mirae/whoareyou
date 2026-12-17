@@ -15,7 +15,7 @@ const schemas = Object.fromEntries(
   readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, dir)))]),
 );
 
-const client = new Client({ name: "whoareyou-conformance", version: "0.1.0" });
+const client = new Client({ name: "whoareyou-conformance", version: "0.2.0" });
 await client.connect(new StreamableHTTPClientTransport(new URL(url)));
 
 let failed = 0;
