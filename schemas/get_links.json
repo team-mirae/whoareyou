@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/team-mirae/whoareyou/blob/main/schemas/get_links.json",
+  "title": "get_links",
+  "type": "object",
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "label",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "spec_version",
+    "links"
+  ],
+  "additionalProperties": false
+}

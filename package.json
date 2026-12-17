@@ -1,0 +1,32 @@
+{
+  "name": "whoareyou",
+  "version": "0.1.0",
+  "description": "A tiny public MCP contract for answering \"who are you?\" about a person.",
+  "license": "CC0-1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/server.js",
+    "./schemas": "./src/schemas.js"
+  },
+  "files": [
+    "src",
+    "schemas"
+  ],
+  "scripts": {
+    "schemas": "node scripts/write-schemas.js",
+    "example": "node examples/serve.js",
+    "conformance": "node conformance/check.js"
+  },
+  "repository": "github:team-mirae/whoareyou",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

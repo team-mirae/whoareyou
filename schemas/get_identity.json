@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/team-mirae/whoareyou/blob/main/schemas/get_identity.json",
+  "title": "get_identity",
+  "type": "object",
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "second_person_pronoun": {
+      "type": "string",
+      "minLength": 1
+    },
+    "third_person_pronoun": {
+      "type": "string",
+      "minLength": 1
+    },
+    "birth_year": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "birth_month": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gender": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "country_of_birth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "countries_of_residence": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "countries_of_citizenship": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "spec_version",
+    "second_person_pronoun",
+    "third_person_pronoun"
+  ],
+  "additionalProperties": false
+}

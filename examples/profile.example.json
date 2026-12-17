@@ -1,0 +1,39 @@
+{
+  "name": {
+    "pen_name": "ada",
+    "full_name": "Ada Example",
+    "given_names": "Ada",
+    "surnames": "Example",
+    "pronunciations": [
+      { "of": "full_name", "lang": "en", "ipa": "ˈeɪ.də ɪɡˈzæm.pəl", "hint": "AY-duh ig-ZAM-pul" }
+    ]
+  },
+  "identity": {
+    "second_person_pronoun": "you",
+    "third_person_pronoun": "she",
+    "birth_year": 1990,
+    "birth_month": 12,
+    "gender": "female",
+    "country_of_birth": "GB",
+    "countries_of_residence": ["GB"],
+    "countries_of_citizenship": ["GB"]
+  },
+  "occupation": { "title": "Software Engineer", "organization": "self-employed", "field": "Computing" },
+  "contact": {
+    "preferred_channel": "email",
+    "email": "ada@example.com",
+    "website": "https://example.com",
+    "socials": [{ "platform": "GitHub", "handle": "ada", "url": "https://github.com/ada" }]
+  },
+  "languages": { "languages": [{ "tag": "en-GB", "proficiency": "native" }, { "tag": "fr", "proficiency": "learning" }] },
+  "location": {
+    "time_zone": "Europe/London",
+    "city": "London",
+    "region": "England",
+    "country": "GB",
+    "working_hours": { "start": "09:00", "end": "17:00", "days": ["mon", "tue", "wed", "thu", "fri"] }
+  },
+  "photo": { "url": "https://example.com/photo.jpg", "alt": "Ada Example", "width": 800, "height": 800, "updated": "2026-01-01" },
+  "links": { "links": [{ "label": "Website", "url": "https://example.com" }] },
+  "preferences": { "register": "informal", "address_as": "Ada", "avoid": ["Calling outside working hours"] }
+}

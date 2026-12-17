@@ -1,0 +1,182 @@
+// Source of truth for the whoareyou output schemas.
+// `npm run schemas` writes these to schemas/*.json.
+
+export const SPEC_VERSION = "0.1.0";
+
+const $schema = "https://json-schema.org/draft/2020-12/schema";
+const BASE = "https://github.com/team-mirae/whoareyou/blob/main/schemas/";
+
+// Required fields: a non-empty string (a placeholder such as "[redacted]" is allowed).
+const req = { type: "string", minLength: 1 };
+// Optional fields: omitted or null.
+const opt = (s) => ({ anyOf: [s, { type: "null" }] });
+const str = opt(req);
+const url = opt({ type: "string", format: "uri" });
+const country = { type: "string", pattern: "^[A-Z]{2}$", description: "ISO 3166-1 alpha-2" };
+const bcp47 = { type: "string", minLength: 1, description: "BCP 47 language tag" };
+
+const obj = (properties, required = []) => ({
+  type: "object",
+  properties: { spec_version: { type: "string", const: SPEC_VERSION }, ...properties },
+  required: ["spec_version", ...required],
+  additionalProperties: false,
+});
+
+const pronunciation = {
+  type: "object",
+  properties: {
+    of: { enum: ["pen_name", "full_name", "given_names", "surnames"] },
+    lang: opt(bcp47),
+    written: { ...str, description: "The name as written in that language, e.g. 성민준" },
+    ipa: str,
+    hint: { ...str, description: "Plain-text respelling, e.g. 'sung min-joon'" },
+  },
+  required: ["of"],
+  additionalProperties: false,
+};
+
+export const tools = {
+  get_name: {
+    description: "The person's names and how to pronounce them.",
+    schema: obj(
+      {
+        pen_name: req,
+        full_name: req,
+        given_names: str,
+        surnames: str,
+        pronunciations: opt({ type: "array", items: pronunciation }),
+      },
+      ["pen_name", "full_name"],
+    ),
+  },
+  get_identity: {
+    description: "Pronouns and basic identity: birth, gender, countries of residence and citizenship.",
+    schema: obj(
+      {
+        second_person_pronoun: req,
+        third_person_pronoun: req,
+        birth_year: opt({ type: "integer" }),
+        birth_month: opt({ type: "integer", minimum: 1, maximum: 12 }),
+        gender: str,
+        country_of_birth: opt(country),
+        countries_of_residence: opt({ type: "array", items: country }),
+        countries_of_citizenship: opt({ type: "array", items: country }),
+      },
+      ["second_person_pronoun", "third_person_pronoun"],
+    ),
+  },
+  get_occupation: {
+    description: "Current job title, organization and field.",
+    schema: obj(
+      { title: req, organization: { ...req, description: "'self-employed' and 'student' are allowed" }, field: str },
+      ["title", "organization"],
+    ),
+  },
+  get_contact: {
+    description: "How to reach the person, and which channel they prefer.",
+    schema: obj(
+      {
+        preferred_channel: req,
+        email: opt({ type: "string", format: "email" }),
+        website: url,
+        socials: opt({
+          type: "array",
+          items: {
+            type: "object",
+            properties: { platform: req, handle: req, url },
+            required: ["platform", "handle"],
+            additionalProperties: false,
+          },
+        }),
+      },
+      ["preferred_channel"],
+    ),
+  },
+  get_languages: {
+    description: "Languages the person uses, with proficiency.",
+    schema: obj(
+      {
+        languages: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: { tag: bcp47, proficiency: opt({ enum: ["native", "fluent", "conversational", "basic", "learning"] }) },
+            required: ["tag"],
+            additionalProperties: false,
+          },
+        },
+      },
+      ["languages"],
+    ),
+  },
+  get_location: {
+    description: "Time zone and general location. Working hours are in local time.",
+    schema: obj(
+      {
+        time_zone: { ...req, description: "IANA time zone, e.g. Asia/Seoul" },
+        city: str,
+        region: str,
+        country: opt(country),
+        working_hours: opt({
+          type: "object",
+          properties: { start: { type: "string", pattern: "^\\d{2}:\\d{2}$" }, end: { type: "string", pattern: "^\\d{2}:\\d{2}$" }, days: opt({ type: "array", items: { enum: ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] } }) },
+          required: ["start", "end"],
+          additionalProperties: false,
+        }),
+      },
+      ["time_zone"],
+    ),
+  },
+  get_photo: {
+    description: "A profile photo URL that can be fetched directly.",
+    schema: obj(
+      {
+        url: { type: "string", format: "uri" },
+        alt: str,
+        width: opt({ type: "integer", minimum: 1 }),
+        height: opt({ type: "integer", minimum: 1 }),
+        updated: opt({ type: "string", format: "date" }),
+      },
+      ["url"],
+    ),
+  },
+  get_links: {
+    description: "Links to the person's websites and profiles.",
+    schema: obj(
+      {
+        links: {
+          type: "array",
+          items: { type: "object", properties: { label: req, url: { type: "string", format: "uri" } }, required: ["label", "url"], additionalProperties: false },
+        },
+      },
+      ["links"],
+    ),
+  },
+  get_preferences: {
+    description: "How the person wants to be addressed, and things agents should not do.",
+    schema: obj({
+      register: opt({ enum: ["formal", "informal"] }),
+      address_as: str,
+      avoid: opt({ type: "array", items: req }),
+    }),
+  },
+};
+
+// Section of profile.json each tool reads.
+export const sectionOf = (tool) => tool.replace(/^get_/, "");
+
+const all = {
+  description: "Every other tool's output in one call.",
+  schema: obj(
+    Object.fromEntries(
+      Object.entries(tools).map(([name, t]) => {
+        const { spec_version, ...props } = t.schema.properties;
+        return [sectionOf(name), { ...t.schema, properties: props, required: t.schema.required.filter((r) => r !== "spec_version") }];
+      }),
+    ),
+    Object.keys(tools).map(sectionOf),
+  ),
+};
+tools.get_all = all;
+
+export const withMeta = (name, schema) => ({ $schema, $id: `${BASE}${name}.json`, title: name, ...schema });
