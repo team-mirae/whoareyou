@@ -6,9 +6,9 @@ import {
   ListToolsRequestSchema,
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { SPEC_VERSION, sectionOf, tools } from "./schemas.js";
+import { LEGEND, SPEC_VERSION, sectionOf, tools } from "./schemas.js";
 
-export { SPEC_VERSION, tools };
+export { LEGEND, SPEC_VERSION, tools };
 
 export const RESOURCE_URI = "whoareyou://profile";
 const noArgs = { type: "object", properties: {}, additionalProperties: false };
@@ -29,14 +29,14 @@ export function createServer(profile, { name = "whoareyou", version = SPEC_VERSI
     { name, version },
     {
       capabilities: { tools: {}, resources: {} },
-      instructions: `Public profile of ${profile.name?.pen_name ?? "a person"}. Every tool is read-only and takes no arguments; call get_all to get everything at once.`,
+      instructions: `Public profile of ${profile.name?.pen_name ?? "a person"}. Every tool is read-only and takes no arguments; call get_all to get everything at once. ${LEGEND}`,
     },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
     tools: Object.entries(tools).map(([name, t]) => ({
       name,
-      description: t.description,
+      description: `${t.description} ${LEGEND}`,
       inputSchema: noArgs,
       outputSchema: t.schema,
       annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },

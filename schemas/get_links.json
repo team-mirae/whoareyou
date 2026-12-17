@@ -6,7 +6,7 @@
   "properties": {
     "spec_version": {
       "type": "string",
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "links": {
       "type": "array",
@@ -15,7 +15,22 @@
         "properties": {
           "label": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "anyOf": [
+              {
+                "enum": [
+                  "[redacted]",
+                  "[ask]",
+                  "[any]",
+                  "[none]"
+                ]
+              },
+              {
+                "not": {
+                  "pattern": "^\\[.*\\]$"
+                }
+              }
+            ]
           },
           "url": {
             "type": "string",

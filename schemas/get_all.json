@@ -6,24 +6,69 @@
   "properties": {
     "spec_version": {
       "type": "string",
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "name": {
       "type": "object",
       "properties": {
         "pen_name": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         "full_name": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         "given_names": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -34,7 +79,22 @@
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -72,7 +132,22 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "minLength": 1
+                        "minLength": 1,
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "[redacted]",
+                              "[ask]",
+                              "[any]",
+                              "[none]"
+                            ]
+                          },
+                          {
+                            "not": {
+                              "pattern": "^\\[.*\\]$"
+                            }
+                          }
+                        ]
                       },
                       {
                         "type": "null"
@@ -84,7 +159,22 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "minLength": 1
+                        "minLength": 1,
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "[redacted]",
+                              "[ask]",
+                              "[any]",
+                              "[none]"
+                            ]
+                          },
+                          {
+                            "not": {
+                              "pattern": "^\\[.*\\]$"
+                            }
+                          }
+                        ]
                       },
                       {
                         "type": "null"
@@ -95,7 +185,22 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "minLength": 1
+                        "minLength": 1,
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "[redacted]",
+                              "[ask]",
+                              "[any]",
+                              "[none]"
+                            ]
+                          },
+                          {
+                            "not": {
+                              "pattern": "^\\[.*\\]$"
+                            }
+                          }
+                        ]
                       },
                       {
                         "type": "null"
@@ -127,16 +232,61 @@
       "properties": {
         "second_person_pronoun": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         "third_person_pronoun_nominative": {
           "type": "string",
           "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ],
           "description": "Subject form, e.g. he, she, they"
         },
         "third_person_pronoun_objective": {
           "type": "string",
           "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ],
           "description": "Object form, e.g. him, her, them"
         },
         "birth_year": {
@@ -165,7 +315,22 @@
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -227,18 +392,63 @@
       "properties": {
         "title": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         "organization": {
           "type": "string",
           "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ],
           "description": "'self-employed' and 'student' are allowed"
         },
         "field": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -257,7 +467,22 @@
       "properties": {
         "preferred_channel": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         "email": {
           "anyOf": [
@@ -290,11 +515,41 @@
                 "properties": {
                   "platform": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "[redacted]",
+                          "[ask]",
+                          "[any]",
+                          "[none]"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "pattern": "^\\[.*\\]$"
+                        }
+                      }
+                    ]
                   },
                   "handle": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "[redacted]",
+                          "[ask]",
+                          "[any]",
+                          "[none]"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "pattern": "^\\[.*\\]$"
+                        }
+                      }
+                    ]
                   },
                   "url": {
                     "anyOf": [
@@ -374,13 +629,43 @@
         "time_zone": {
           "type": "string",
           "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ],
           "description": "IANA time zone, e.g. Asia/Seoul"
         },
         "city": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -391,7 +676,22 @@
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -473,7 +773,22 @@
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -529,7 +844,22 @@
             "properties": {
               "label": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "anyOf": [
+                  {
+                    "enum": [
+                      "[redacted]",
+                      "[ask]",
+                      "[any]",
+                      "[none]"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "pattern": "^\\[.*\\]$"
+                    }
+                  }
+                ]
               },
               "url": {
                 "type": "string",
@@ -569,7 +899,22 @@
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "anyOf": [
+                {
+                  "enum": [
+                    "[redacted]",
+                    "[ask]",
+                    "[any]",
+                    "[none]"
+                  ]
+                },
+                {
+                  "not": {
+                    "pattern": "^\\[.*\\]$"
+                  }
+                }
+              ]
             },
             {
               "type": "null"
@@ -582,7 +927,22 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "anyOf": [
+                  {
+                    "enum": [
+                      "[redacted]",
+                      "[ask]",
+                      "[any]",
+                      "[none]"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "pattern": "^\\[.*\\]$"
+                    }
+                  }
+                ]
               }
             },
             {

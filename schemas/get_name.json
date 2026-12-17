@@ -6,21 +6,66 @@
   "properties": {
     "spec_version": {
       "type": "string",
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "pen_name": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ]
     },
     "full_name": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ]
     },
     "given_names": {
       "anyOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         {
           "type": "null"
@@ -31,7 +76,22 @@
       "anyOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         {
           "type": "null"
@@ -69,7 +129,22 @@
                 "anyOf": [
                   {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "[redacted]",
+                          "[ask]",
+                          "[any]",
+                          "[none]"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "pattern": "^\\[.*\\]$"
+                        }
+                      }
+                    ]
                   },
                   {
                     "type": "null"
@@ -81,7 +156,22 @@
                 "anyOf": [
                   {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "[redacted]",
+                          "[ask]",
+                          "[any]",
+                          "[none]"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "pattern": "^\\[.*\\]$"
+                        }
+                      }
+                    ]
                   },
                   {
                     "type": "null"
@@ -92,7 +182,22 @@
                 "anyOf": [
                   {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "[redacted]",
+                          "[ask]",
+                          "[any]",
+                          "[none]"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "pattern": "^\\[.*\\]$"
+                        }
+                      }
+                    ]
                   },
                   {
                     "type": "null"

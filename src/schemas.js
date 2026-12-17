@@ -1,13 +1,24 @@
 // Source of truth for the whoareyou output schemas.
 // `npm run schemas` writes these to schemas/*.json.
 
-export const SPEC_VERSION = "0.2.0";
+export const SPEC_VERSION = "0.3.0";
 
 const $schema = "https://json-schema.org/draft/2020-12/schema";
 const BASE = "https://github.com/team-mirae/whoareyou/blob/main/schemas/";
 
-// Required fields: a non-empty string (a placeholder such as "[redacted]" is allowed).
-const req = { type: "string", minLength: 1 };
+// Reserved values for free-text fields, and what each tells an agent to do.
+export const RESERVED = {
+  "[redacted]": "withheld; don't ask for it or guess it",
+  "[ask]": "not published; ask the person if you need it",
+  "[any]": "no preference; any reasonable choice is fine",
+  "[none]": "doesn't apply, e.g. no pronouns, so use their name",
+};
+export const LEGEND = `Bracketed values are reserved: ${Object.entries(RESERVED)
+  .map(([k, v]) => `${k} = ${v}`)
+  .join("; ")}.`;
+
+// Free text: a non-empty string. A fully bracketed string must be a reserved value.
+const req = { type: "string", minLength: 1, anyOf: [{ enum: Object.keys(RESERVED) }, { not: { pattern: "^\\[.*\\]$" } }] };
 // Optional fields: omitted or null.
 const opt = (s) => ({ anyOf: [s, { type: "null" }] });
 const str = opt(req);

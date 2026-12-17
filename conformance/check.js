@@ -15,14 +15,21 @@ const schemas = Object.fromEntries(
   readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, dir)))]),
 );
 
-const client = new Client({ name: "whoareyou-conformance", version: "0.2.0" });
+const client = new Client({ name: "whoareyou-conformance", version: "0.3.0" });
 await client.connect(new StreamableHTTPClientTransport(new URL(url)));
 
 let failed = 0;
 const listed = new Set((await client.listTools()).tools.map((t) => t.name));
 for (const [name, schema] of Object.entries(schemas)) {
   if (!listed.has(name)) { console.log(`FAIL ${name}: not listed`); failed++; continue; }
-  const res = await client.callTool({ name, arguments: {} });
+  let res;
+  try {
+    res = await client.callTool({ name, arguments: {} });
+  } catch (e) {
+    console.log(`FAIL ${name}: ${e.message}`);
+    failed++;
+    continue;
+  }
   const validate = ajv.compile(schema);
   if (res.isError || !validate(res.structuredContent)) {
     console.log(`FAIL ${name}:`, res.isError ? res.content : ajv.errorsText(validate.errors));

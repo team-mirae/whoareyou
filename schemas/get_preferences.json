@@ -6,7 +6,7 @@
   "properties": {
     "spec_version": {
       "type": "string",
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "register": {
       "anyOf": [
@@ -25,7 +25,22 @@
       "anyOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         {
           "type": "null"
@@ -38,7 +53,22 @@
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "anyOf": [
+              {
+                "enum": [
+                  "[redacted]",
+                  "[ask]",
+                  "[any]",
+                  "[none]"
+                ]
+              },
+              {
+                "not": {
+                  "pattern": "^\\[.*\\]$"
+                }
+              }
+            ]
           }
         },
         {

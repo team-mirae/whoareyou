@@ -6,11 +6,26 @@
   "properties": {
     "spec_version": {
       "type": "string",
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "preferred_channel": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ]
     },
     "email": {
       "anyOf": [
@@ -43,11 +58,41 @@
             "properties": {
               "platform": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "anyOf": [
+                  {
+                    "enum": [
+                      "[redacted]",
+                      "[ask]",
+                      "[any]",
+                      "[none]"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "pattern": "^\\[.*\\]$"
+                    }
+                  }
+                ]
               },
               "handle": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "anyOf": [
+                  {
+                    "enum": [
+                      "[redacted]",
+                      "[ask]",
+                      "[any]",
+                      "[none]"
+                    ]
+                  },
+                  {
+                    "not": {
+                      "pattern": "^\\[.*\\]$"
+                    }
+                  }
+                ]
               },
               "url": {
                 "anyOf": [

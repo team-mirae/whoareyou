@@ -6,22 +6,67 @@
   "properties": {
     "spec_version": {
       "type": "string",
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "title": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ]
     },
     "organization": {
       "type": "string",
       "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ],
       "description": "'self-employed' and 'student' are allowed"
     },
     "field": {
       "anyOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         {
           "type": "null"

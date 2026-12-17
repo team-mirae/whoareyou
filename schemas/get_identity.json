@@ -6,20 +6,65 @@
   "properties": {
     "spec_version": {
       "type": "string",
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "second_person_pronoun": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ]
     },
     "third_person_pronoun_nominative": {
       "type": "string",
       "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ],
       "description": "Subject form, e.g. he, she, they"
     },
     "third_person_pronoun_objective": {
       "type": "string",
       "minLength": 1,
+      "anyOf": [
+        {
+          "enum": [
+            "[redacted]",
+            "[ask]",
+            "[any]",
+            "[none]"
+          ]
+        },
+        {
+          "not": {
+            "pattern": "^\\[.*\\]$"
+          }
+        }
+      ],
       "description": "Object form, e.g. him, her, them"
     },
     "birth_year": {
@@ -48,7 +93,22 @@
       "anyOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "anyOf": [
+            {
+              "enum": [
+                "[redacted]",
+                "[ask]",
+                "[any]",
+                "[none]"
+              ]
+            },
+            {
+              "not": {
+                "pattern": "^\\[.*\\]$"
+              }
+            }
+          ]
         },
         {
           "type": "null"

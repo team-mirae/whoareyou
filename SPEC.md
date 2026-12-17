@@ -1,4 +1,4 @@
-# whoareyou — spec 0.2.0
+# whoareyou — spec 0.3.0
 
 A whoareyou server answers "who are you?" about one person, for AI agents.
 
@@ -32,9 +32,24 @@ Servers may also expose the `get_all` output as the resource `whoareyou://profil
 
 ## Field rules
 
-- A required field is a non-empty string. If the person does not want to share
-  it, use a placeholder such as `"[redacted]"`.
-- An optional field is either omitted or `null`. Clients treat both the same.
+- A required field is a non-empty string.
+- An optional field is either omitted or `null`. Clients treat both the same:
+  nothing was said, so don't guess.
+- Free-text fields (any string without a fixed format) may hold a reserved
+  value instead of an answer. A string that is entirely in brackets must be one
+  of these:
+
+  | Value | Meaning | What an agent does |
+  |---|---|---|
+  | `[redacted]` | Withheld on purpose | Don't ask, don't guess, work around it |
+  | `[ask]` | Not published | Ask the person directly if it's needed |
+  | `[any]` | No preference | Pick any reasonable value |
+  | `[none]` | Doesn't apply | Go without; for a pronoun, use their name |
+
+  Fields with a fixed format (email, URL, country, language, date, number,
+  enum) can't hold reserved values; omit them instead.
+- Servers append a one-line legend of the reserved values to every tool
+  description and to the server instructions.
 - Countries are ISO 3166-1 alpha-2 (`KR`), languages are BCP 47 (`ko-KR`),
   time zones are IANA (`Asia/Seoul`), dates are ISO 8601 (`2026-12-17`).
 - No extra fields. Propose additions as a change to this spec.
@@ -47,5 +62,7 @@ the minor version instead.
 
 ## Changes
 
+- 0.3.0: reserved values `[redacted]`, `[ask]`, `[any]`, `[none]` for
+  free-text fields. Other fully bracketed strings are now invalid.
 - 0.2.0: `third_person_pronoun` split into `third_person_pronoun_nominative`
   (he) and `third_person_pronoun_objective` (him).
