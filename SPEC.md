@@ -66,5 +66,8 @@ the minor version instead.
   free-text fields. Other fully bracketed strings are now invalid.
   Optional `age` in `get_preferences`: how to count ages (`floor`, `round`,
   `ceil`, `korean`, `year`) for the person and for others.
+  Optional `language` in `get_preferences`: preferred language for human
+  senders (`humans`), non-human third parties (`third_party_agents`) and the
+  person's own agent (`own_agent`). Language tags must be well-formed BCP 47.
 - 0.2.0: `third_person_pronoun` split into `third_person_pronoun_nominative`
   (he) and `third_person_pronoun_objective` (him).

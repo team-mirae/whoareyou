@@ -120,7 +120,7 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "minLength": 1,
+                        "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
                         "description": "BCP 47 language tag"
                       },
                       {
@@ -591,7 +591,7 @@
             "properties": {
               "tag": {
                 "type": "string",
-                "minLength": 1,
+                "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
                 "description": "BCP 47 language tag"
               },
               "proficiency": {
@@ -929,6 +929,56 @@
                         "year"
                       ],
                       "description": "floor: completed years since birth (international age, 만 나이). round: to the nearest whole year. ceil: completed years, plus one unless today is the birthday. korean: Korean counting age (세는 나이), current year minus birth year plus one. year: Korean year age (연 나이), current year minus birth year."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "object",
+              "description": "Preferred language (BCP 47) by who is communicating with this person.",
+              "properties": {
+                "humans": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+                      "description": "For messages from human senders"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "third_party_agents": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+                      "description": "For non-human third parties: other people's agents, bots and automated systems"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "own_agent": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+                      "description": "For this person's own agent"
                     },
                     {
                       "type": "null"

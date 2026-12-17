@@ -24,7 +24,7 @@ const opt = (s) => ({ anyOf: [s, { type: "null" }] });
 const str = opt(req);
 const url = opt({ type: "string", format: "uri" });
 const country = { type: "string", pattern: "^[A-Z]{2}$", description: "ISO 3166-1 alpha-2" };
-const bcp47 = { type: "string", minLength: 1, description: "BCP 47 language tag" };
+const bcp47 = { type: "string", pattern: "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$", description: "BCP 47 language tag" };
 
 const obj = (properties, required = []) => ({
   type: "object",
@@ -182,6 +182,16 @@ export const tools = {
         type: "object",
         description: "How to count ages: 'self' for this person's age, 'others' for other people's ages when talking to them.",
         properties: { self: ageMethod, others: ageMethod },
+        additionalProperties: false,
+      }),
+      language: opt({
+        type: "object",
+        description: "Preferred language (BCP 47) by who is communicating with this person.",
+        properties: {
+          humans: opt({ ...bcp47, description: "For messages from human senders" }),
+          third_party_agents: opt({ ...bcp47, description: "For non-human third parties: other people's agents, bots and automated systems" }),
+          own_agent: opt({ ...bcp47, description: "For this person's own agent" }),
+        },
         additionalProperties: false,
       }),
       address_as: str,

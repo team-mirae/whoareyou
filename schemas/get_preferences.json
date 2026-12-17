@@ -69,6 +69,56 @@
         }
       ]
     },
+    "language": {
+      "anyOf": [
+        {
+          "type": "object",
+          "description": "Preferred language (BCP 47) by who is communicating with this person.",
+          "properties": {
+            "humans": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+                  "description": "For messages from human senders"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "third_party_agents": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+                  "description": "For non-human third parties: other people's agents, bots and automated systems"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "own_agent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+                  "description": "For this person's own agent"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "address_as": {
       "anyOf": [
         {
