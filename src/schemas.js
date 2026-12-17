@@ -33,6 +33,16 @@ const obj = (properties, required = []) => ({
   additionalProperties: false,
 });
 
+const ageMethod = opt({
+  enum: ["floor", "round", "ceil", "korean", "year"],
+  description:
+    "floor: completed years since birth (international age, 만 나이). " +
+    "round: to the nearest whole year. " +
+    "ceil: completed years, plus one unless today is the birthday. " +
+    "korean: Korean counting age (세는 나이), current year minus birth year plus one. " +
+    "year: Korean year age (연 나이), current year minus birth year.",
+});
+
 const pronunciation = {
   type: "object",
   properties: {
@@ -168,6 +178,12 @@ export const tools = {
     description: "How the person wants to be addressed, and things agents should not do.",
     schema: obj({
       register: opt({ enum: ["formal", "informal"] }),
+      age: opt({
+        type: "object",
+        description: "How to count ages: 'self' for this person's age, 'others' for other people's ages when talking to them.",
+        properties: { self: ageMethod, others: ageMethod },
+        additionalProperties: false,
+      }),
       address_as: str,
       avoid: opt({ type: "array", items: req }),
     }),
