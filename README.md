@@ -27,11 +27,11 @@ Any MCP client with Streamable HTTP support works the same way.
 2. Serve it:
 
    ```sh
-   npm install github:team-mirae/whoareyou
+   npm install @team-mirae/whoareyou
    ```
 
    ```js
-   import { createHandler } from "whoareyou";
+   import { createHandler } from "@team-mirae/whoareyou";
    import profile from "./profile.json" with { type: "json" };
 
    // (Request) => Promise<Response>, e.g. a Vercel Function at api/mcp.js

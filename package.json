@@ -1,6 +1,6 @@
 {
-  "name": "whoareyou",
-  "version": "0.3.0",
+  "name": "@team-mirae/whoareyou",
+  "version": "0.3.1",
   "description": "A tiny public MCP contract for answering \"who are you?\" about a person.",
   "license": "CC0-1.0",
   "type": "module",
@@ -28,5 +28,8 @@
   "devDependencies": {
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
