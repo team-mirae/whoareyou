@@ -1,0 +1,117 @@
+{
+  "name": {
+    "pen_name": "haru",
+    "full_name": "한하루",
+    "given_names": "하루",
+    "surnames": "한",
+    "pronunciations": [
+      {
+        "of": "full_name",
+        "lang": "ko",
+        "written": "한하루",
+        "ipa": "ha̠n ha̠.ɾu",
+        "hint": "hahn hah-roo"
+      },
+      {
+        "of": "pen_name",
+        "lang": "en",
+        "hint": "HAH-roo"
+      }
+    ]
+  },
+  "identity": {
+    "second_person_pronoun": "[any]",
+    "third_person_pronoun_nominative": "they",
+    "third_person_pronoun_objective": "them",
+    "birth_year": null,
+    "birth_month": null,
+    "gender": "[redacted]",
+    "country_of_birth": "KR",
+    "countries_of_residence": [
+      "KR"
+    ],
+    "countries_of_citizenship": [
+      "KR"
+    ]
+  },
+  "occupation": {
+    "title": "Graduate Student",
+    "organization": "[redacted]",
+    "field": "Linguistics"
+  },
+  "contact": {
+    "preferred_channel": "Signal",
+    "email": "haru@example.org",
+    "website": null,
+    "socials": [
+      {
+        "platform": "Signal",
+        "handle": "haru.01"
+      }
+    ]
+  },
+  "languages": {
+    "languages": [
+      {
+        "tag": "ko-KR",
+        "proficiency": "native"
+      },
+      {
+        "tag": "en-US",
+        "proficiency": "fluent"
+      },
+      {
+        "tag": "ja",
+        "proficiency": "learning"
+      }
+    ]
+  },
+  "location": {
+    "time_zone": "Asia/Seoul",
+    "city": "Seoul",
+    "region": "[ask]",
+    "country": "KR",
+    "working_hours": {
+      "start": "13:00",
+      "end": "22:00",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ]
+    }
+  },
+  "photo": {
+    "url": "https://whoareyou.teammirae.com/photos/haru.svg",
+    "alt": "Letter 하 on a green circle",
+    "width": 256,
+    "height": 256,
+    "updated": "2026-12-17"
+  },
+  "links": {
+    "links": []
+  },
+  "preferences": {
+    "register": null,
+    "address_as": "하루",
+    "prefer": [
+      "Korean with people, English with agents",
+      "Text over voice"
+    ],
+    "avoid": [
+      "[ask]"
+    ],
+    "age": {
+      "self": "korean",
+      "others": "floor"
+    },
+    "language": {
+      "humans": "ko-KR",
+      "third_party_agents": "en",
+      "own_agent": "ko-KR"
+    }
+  }
+}

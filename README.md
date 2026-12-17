@@ -10,6 +10,9 @@ pronouns, occupation, contacts, languages, time zone, photo and links.
 
 Live example: `https://sennai.dev/mcp`
 
+
+See it live: [whoareyou.teammirae.com](https://whoareyou.teammirae.com) has three example profiles (`/alice`, `/haru`, `/tsukima`), each a working MCP server, shown next to the exact JSON it serves. Source in [`demo/`](demo/).
+
 ## Use it with an agent
 
 ```sh

@@ -1,0 +1,25 @@
+{
+  "buildCommand": "node build.js",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:name(alice|haru|tsukima)",
+      "has": [{ "type": "header", "key": "accept", "value": "(.*)text/html(.*)" }],
+      "destination": "/#:name",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/:name(alice|haru|tsukima)", "destination": "/api/:name" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(json|svg)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    }
+  ]
+}

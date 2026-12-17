@@ -1,0 +1,11 @@
+{
+  "name": "whoareyou-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "whoareyou": "github:team-mirae/whoareyou#v0.3.0"
+  }
+}

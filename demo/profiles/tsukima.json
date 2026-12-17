@@ -1,0 +1,97 @@
+{
+  "name": {
+    "pen_name": "tsukima",
+    "full_name": "築間 澪",
+    "given_names": "澪",
+    "surnames": "築間",
+    "pronunciations": [
+      {
+        "of": "full_name",
+        "lang": "ja",
+        "written": "つくま みお",
+        "ipa": "tsɯ̥ᵝ.kɯᵝ.ma mi.o",
+        "hint": "tsoo-koo-mah mee-oh"
+      }
+    ]
+  },
+  "identity": {
+    "second_person_pronoun": "[none]",
+    "third_person_pronoun_nominative": "he",
+    "third_person_pronoun_objective": "him",
+    "birth_year": 1988,
+    "birth_month": null,
+    "gender": "male",
+    "country_of_birth": "JP",
+    "countries_of_residence": [
+      "JP",
+      "SG"
+    ],
+    "countries_of_citizenship": [
+      "JP"
+    ]
+  },
+  "occupation": {
+    "title": "Illustrator",
+    "organization": "self-employed",
+    "field": "Art"
+  },
+  "contact": {
+    "preferred_channel": "email",
+    "email": "tsukima@example.net",
+    "website": "https://example.net/tsukima",
+    "socials": []
+  },
+  "languages": {
+    "languages": [
+      {
+        "tag": "ja-JP",
+        "proficiency": "native"
+      },
+      {
+        "tag": "en",
+        "proficiency": "basic"
+      }
+    ]
+  },
+  "location": {
+    "time_zone": "Asia/Tokyo",
+    "city": "Kyoto",
+    "region": "Kyoto",
+    "country": "JP",
+    "working_hours": null
+  },
+  "photo": {
+    "url": "https://whoareyou.teammirae.com/photos/tsukima.svg",
+    "alt": "Letter 月 on a purple circle",
+    "width": 256,
+    "height": 256,
+    "updated": "2026-12-17"
+  },
+  "links": {
+    "links": [
+      {
+        "label": "Portfolio",
+        "url": "https://example.net/tsukima"
+      }
+    ]
+  },
+  "preferences": {
+    "register": "formal",
+    "address_as": "築間さん",
+    "prefer": [
+      "Written requests with a deadline"
+    ],
+    "avoid": [
+      "Commission requests through social media"
+    ],
+    "age": {
+      "self": "year",
+      "others": "round"
+    },
+    "language": {
+      "humans": "ja-JP",
+      "third_party_agents": "en",
+      "own_agent": "ja-JP"
+    }
+  }
+}

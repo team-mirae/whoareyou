@@ -1,0 +1,111 @@
+{
+  "name": {
+    "pen_name": "alice",
+    "full_name": "Alice Carter",
+    "given_names": "Alice",
+    "surnames": "Carter",
+    "pronunciations": [
+      {
+        "of": "full_name",
+        "lang": "en",
+        "ipa": "ˈæl.ɪs ˈkɑɹ.tɚ",
+        "hint": "AL-iss KAR-ter"
+      }
+    ]
+  },
+  "identity": {
+    "second_person_pronoun": "you",
+    "third_person_pronoun_nominative": "she",
+    "third_person_pronoun_objective": "her",
+    "birth_year": 1994,
+    "birth_month": 3,
+    "gender": "female",
+    "country_of_birth": "US",
+    "countries_of_residence": [
+      "US"
+    ],
+    "countries_of_citizenship": [
+      "US"
+    ]
+  },
+  "occupation": {
+    "title": "Product Designer",
+    "organization": "Example Labs",
+    "field": "Design"
+  },
+  "contact": {
+    "preferred_channel": "email",
+    "email": "alice@example.com",
+    "website": "https://example.com/alice",
+    "socials": [
+      {
+        "platform": "GitHub",
+        "handle": "alice-example"
+      }
+    ]
+  },
+  "languages": {
+    "languages": [
+      {
+        "tag": "en-US",
+        "proficiency": "native"
+      },
+      {
+        "tag": "es",
+        "proficiency": "conversational"
+      }
+    ]
+  },
+  "location": {
+    "time_zone": "America/Los_Angeles",
+    "city": "San Francisco",
+    "region": "California",
+    "country": "US",
+    "working_hours": {
+      "start": "09:00",
+      "end": "17:00",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ]
+    }
+  },
+  "photo": {
+    "url": "https://whoareyou.teammirae.com/photos/alice.svg",
+    "alt": "Letter A on a blue circle",
+    "width": 256,
+    "height": 256,
+    "updated": "2026-12-17"
+  },
+  "links": {
+    "links": [
+      {
+        "label": "Website",
+        "url": "https://example.com/alice"
+      }
+    ]
+  },
+  "preferences": {
+    "register": "informal",
+    "address_as": "Alice",
+    "prefer": [
+      "Async messages over meetings",
+      "Agendas sent before calls"
+    ],
+    "avoid": [
+      "Meetings before 10:00 Pacific"
+    ],
+    "age": {
+      "self": "floor",
+      "others": "floor"
+    },
+    "language": {
+      "humans": "en-US",
+      "third_party_agents": "en",
+      "own_agent": "en-US"
+    }
+  }
+}
